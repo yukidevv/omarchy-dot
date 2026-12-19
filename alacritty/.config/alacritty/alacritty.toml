@@ -30,3 +30,8 @@ white = '#acb0d0'
 background = '#7aa2f7'
 [font]
 size = 10.0
+
+# 起動したら tmux に入る（main セッションがあれば attach、なければ作る）
+[terminal.shell]
+program = "/usr/bin/tmux"
+args = ["new-session", "-A", "-s", "main"]
