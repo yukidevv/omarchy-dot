@@ -11,8 +11,10 @@ Omarchy v4 で Hyprland の設定が .conf から Lua に変わったので、
 - alacritty … そのまま（テーマ import のない固定色。背景は真っ黒 #000000）
 - systemd … そのまま（rclone で Google Drive マウント）
 - tmux … そのまま
-- bash … v4 のブートストラップ（env-bootstrap + default/bash/rc）に
-  自分の分（PS1、EDITOR=vim、alias、nvm、HISTFILESIZE）だけを足した形に変更
+- bash … env-bootstrap（OMARCHY_PATH と PATH）だけ読み、
+  default/bash/rc は読まない（Tab が menu-complete になる inputrc や
+  alias・関数一式で素の bash の挙動が変わるのがうざいため）。
+  あとは自分の分（PS1、EDITOR=vim、alias、nvm、HISTFILESIZE）だけ
 - vim … そのまま
 - uwsm … そのまま（EDITOR=vim の上書き）
 - hypr … .conf 群を廃止し、Lua の上書きファイルだけにした

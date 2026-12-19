@@ -1,12 +1,12 @@
 # Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
 [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
 
-# If not running interactively, don't do anything else (leave this above the rc source)
+# If not running interactively, don't do anything else
 [[ $- != *i* ]] && return
 
-# All the default Omarchy aliases and functions
-# (don't mess with these directly, just overwrite them here!)
-source "$OMARCHY_PATH/default/bash/rc"
+# default/bash/rc は読まない。Tab が menu-complete になる inputrc や
+# alias・関数一式が付いてきて、素の bash の挙動が変わるのがうざいため。
+# omarchy コマンドは上の env-bootstrap（PATH）だけで使える。
 
 # ---- ここから自分の分（旧 .bashrc からの移植） ----
 export PS1='\[\e[33m\]\u@\h:\[\e[32m\]\w\[\e[0m\]\$ '
