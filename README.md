@@ -1,17 +1,47 @@
 # omarchy-dot
 omarchyのためのdotfiles管理プロジェクト
 極力いじらず退屈なテーマに収束させていくのが目標
+
+## v4 向けメモ（2026-12-19 移植案）
+Omarchy v4 で Hyprland の設定が .conf から Lua に変わったので、
+それに合わせて差分だけを移植した。方針は従来どおり
+「デフォルトは極力いじらない／装飾しない／差分は最小限」。
+
+### 対象（stow パッケージ）
+- alacritty … そのまま（テーマ import のない固定色。背景は真っ黒 #000000）
+- systemd … そのまま（rclone で Google Drive マウント）
+- tmux … そのまま
+- bash … v4 のブートストラップ（env-bootstrap + default/bash/rc）に
+  自分の分（PS1、EDITOR=vim、alias、nvm、HISTFILESIZE）だけを足した形に変更
+- vim … そのまま
+- uwsm … そのまま（EDITOR=vim の上書き）
+- hypr … .conf 群を廃止し、Lua の上書きファイルだけにした
+  - input.lua … US配列、ctrl:nocaps、リピート 40/600、numlock、
+    タッチパッド scroll_factor 0.4、ターミナルのスクロール速度
+    ※旧 conf の kb_options 二重書きで死んでいた compose:caps は落とした
+  - bindings.lua … SUPER+SHIFT+S のスクリーンショットだけ
+    （他の割り当ては全部デフォルトと同一だったので移植せず。
+    Spotify の SUPER+SHIFT+M は v4 デフォルトに入ったので不要。
+    SUPER+SHIFT+S は v4 デフォルトの Google Maps と被るので rebind で置換）
+
+### stow しないもの（v4 で置き場がなくなった／変えたもの）
+- hyprland.conf … v4 は hyprland.lua が本体。被せない
+- hypridle.conf … ロック／スクリーンセーバーの時間は
+  ~/.config/omarchy/shell.json の idle に移った。ファイルごと被せると
+  バーやドックの設定まで潰すので、stow せず手で2値だけ変える:
+  "idle": { "screensaver": 300, "lock": 600 }
+  （screensaver 5分、ロックはアイドル開始から10分。旧 hypridle の
+  300秒＋スクリーンセーバー後の約300秒を v4 の数え方に直したもの）
+- waybar … v4 で廃止（独自シェルに置き換え）。旧設定の差分は
+  「トレイの drawer を消して Mozc を隠れないようにする」だけだったので
+  移植するものなし
+- fcitx5 の起動 … 旧 hyprland.conf の exec-once は不要になった。
+  v4 は XDG autostart で fcitx5 が上がり、Mozc も Omarchy 側の
+  入力メソッド設定にプリセットがある
+
 ## ツール
 - stow
-## 対象
-- alacritty
-- systemd
-- tmux
-- bash
-- vim
-- uwsm
-- hypr
-- waybar
+
 ## 使い方
 ~~~bash
 $ cd ~/omarchy-dot
@@ -22,12 +52,12 @@ $ stow bash
 $ stow vim
 $ stow uwsm
 $ stow hypr
-$ stow waybar
 
 # All
 $ stow --simulate */ #dry_run
 $ stow */
 ~~~
+
 # 注意
 - systemdはenableせよ。user側で動かすように
 - 初回では既存ファイルが被りwarningが出るので事前にバックアップを取得する形で対応せよ
