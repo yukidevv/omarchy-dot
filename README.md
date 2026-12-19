@@ -28,6 +28,11 @@ Omarchy v4 で Hyprland の設定が .conf から Lua に変わったので、
     （他の割り当ては全部デフォルトと同一だったので移植せず。
     Spotify の SUPER+SHIFT+M は v4 デフォルトに入ったので不要。
     SUPER+SHIFT+S は v4 デフォルトの Google Maps と被るので rebind で置換）
+  - monitors.lua … 旧 monitors.conf の有効行（preferred/auto/GDK_SCALE=2）
+    そのまま。v4 デフォルトと同一だが、hyprland.lua が
+    require("hypr.monitors") するので実体がないと configerrors になる
+    （2026-12-19 smooth 復旧で実際に踏んだ）。既存の実ファイルがある
+    マシンでは、stow 前に退避してからリンクに置き換える
 
 ### stow しないもの（v4 で置き場がなくなった／変えたもの）
 - hyprland.conf … v4 は hyprland.lua が本体。被せない
@@ -43,6 +48,14 @@ Omarchy v4 で Hyprland の設定が .conf から Lua に変わったので、
 - fcitx5 の起動 … 旧 hyprland.conf の exec-once は不要になった。
   v4 は XDG autostart で fcitx5 が上がり、Mozc も Omarchy 側の
   入力メソッド設定にプリセットがある
+- looknfeel.lua / autostart.lua … hyprland.lua が require するが
+  自分の差分はないので stow しない。ない場合はテンプレートを置く:
+  `cp /usr/share/omarchy/config/hypr/{looknfeel,autostart}.lua ~/.config/hypr/`
+  （2026-12-19 smooth ではこれがなく configerrors になっていた）
+- WiFi の接続プロファイル … git 管理外（NetworkManager 側）。
+  再インストール／移行で消えることがあるので、復旧時は
+  `nmcli device wifi connect "<SSID>" --ask` で作り直し、
+  `connection.autoconnect yes` まで確認する
 
 ## ツール
 - stow
@@ -64,5 +77,8 @@ $ stow */
 ~~~
 
 # 注意
+- Omarchy v4 のマシンでは v4 ブランチを使う。main（.conf 時代）を
+  stow すると Lua 方式では読まれない旧 .conf 群が残るだけになる
+  （2026-12-19 smooth の移行で実際に起きた）
 - systemdはenableせよ。user側で動かすように
 - 初回では既存ファイルが被りwarningが出るので事前にバックアップを取得する形で対応せよ
