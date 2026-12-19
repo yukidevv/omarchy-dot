@@ -9,7 +9,10 @@ Omarchy v4 で Hyprland の設定が .conf から Lua に変わったので、
 
 ### 対象（stow パッケージ）
 - alacritty … そのまま（テーマ import のない固定色。背景は真っ黒 #000000）
-- systemd … そのまま（rclone で Google Drive マウント）
+- systemd … rclone で Google Drive マウント。user ユニットには
+  network-online.target がなく After ではネットワークを待てないので、
+  起動直後の失敗は Restart=on-failure（15秒間隔、5分で10回まで）で再試行。
+  マウント先 ~/gdrive は ExecStartPre で作る
 - tmux … そのまま
 - bash … env-bootstrap（OMARCHY_PATH と PATH）だけ読み、
   default/bash/rc は読まない（Tab が menu-complete になる inputrc や

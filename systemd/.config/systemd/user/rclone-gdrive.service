@@ -1,16 +1,22 @@
 # ~/.config/systemd/user/rclone-gdrive.service
 [Unit]
 Description=rclone Google Drive mount
-After=network-online.target
+# user ユニットには network-online.target がないので After では待てない。
+# 起動直後にネットワーク未接続で失敗したら Restart で再試行する。
+StartLimitIntervalSec=300
+StartLimitBurst=10
 
 [Service]
 Type=notify
+ExecStartPre=/usr/bin/mkdir -p %h/gdrive
 ExecStart=rclone mount gdrive: %h/gdrive \
   --vfs-cache-mode full \
   --vfs-cache-max-size 500M \
   --vfs-cache-max-age 24h \
   --vfs-cache-poll-interval 1m
 ExecStop=/bin/fusermount -u %h/gdrive
+Restart=on-failure
+RestartSec=15
 
 [Install]
 WantedBy=default.target
