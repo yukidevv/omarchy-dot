@@ -9,7 +9,7 @@ StartLimitBurst=10
 [Service]
 Type=notify
 ExecStartPre=/usr/bin/mkdir -p %h/gdrive
-ExecStart=rclone mount gdrive: %h/gdrive \
+ExecStart=rclone mount gdrive:sync %h/gdrive \
   --vfs-cache-mode full \
   --vfs-cache-max-size 500M \
   --vfs-cache-max-age 24h \
