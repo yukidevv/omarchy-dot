@@ -10,7 +10,6 @@ omarchyのためのdotfiles管理プロジェクト
   - input.lua
   - bindings.lua
   - hyprland.lua 
-  - monitors.lua
 - tmux
 - uwsm
 - vim
